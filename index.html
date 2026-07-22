@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Autonomous Driving — 인식 · 인지 · 판단 · 제어</title>
+<meta name="description" content="자율주행 인식·인지·판단·제어 포트폴리오 — 차선 인식, 표지판 분류, FPGA 엣지 추론, 경로 최적화와 제어">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.0.8/index.min.css">
+<style>
+:root{
+  --bg:#f6f5f1;
+  --card:#ffffff;
+  --ink:#171e2e;
+  --muted:#5c6474;
+  --faint:#9aa1af;
+  --line:#e5e2da;
+  --accent:#1d4ed8;
+  --accent-deep:#16337e;
+  --chip-recog:#eef2ff;  --chip-recog-t:#3730a3;
+  --chip-cog:#ecfdf5;    --chip-cog-t:#065f46;
+  --chip-dec:#fff7ed;    --chip-dec-t:#9a3412;
+  --chip-ctrl:#fdf2f8;   --chip-ctrl-t:#9d174d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:56px;padding:64px 32px}
+/* ---------------- sidebar ---------------- */
+.sidebar{position:sticky;top:64px;align-self:start}
+.sidebar h1{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--accent-deep);line-height:1.25}
+.sidebar .sub{margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:500}
+.avatar{
+  width:190px;height:190px;border-radius:50%;margin:30px 0 26px;
+  background:linear-gradient(145deg,#eceae4,#f8f7f3);
+  border:1.5px dashed #cfcbc0;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--faint);font-size:12.5px;letter-spacing:.06em;
+}
+.bio{
+  border:1.5px dashed #d8d4ca;border-radius:12px;padding:18px 16px;
+  color:var(--faint);font-size:13.5px;min-height:96px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.kw{margin:26px 0 8px;font-size:12px;letter-spacing:.14em;color:var(--faint);font-weight:700}
+.kw-line{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:26px}
+.kw-line span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.k1{background:var(--chip-recog);color:var(--chip-recog-t)}
+.k2{background:var(--chip-cog);color:var(--chip-cog-t)}
+.k3{background:var(--chip-dec);color:var(--chip-dec-t)}
+.k4{background:var(--chip-ctrl);color:var(--chip-ctrl-t)}
+.links{display:flex;flex-direction:column;gap:10px;font-size:14.5px;font-weight:600}
+.links a{display:flex;align-items:center;gap:8px}
+.links svg{width:16px;height:16px;fill:currentColor;flex:none}
+.hosted{margin-top:34px;font-size:12px;color:var(--faint)}
+/* ---------------- content ---------------- */
+.content h2.page{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.tagline{color:var(--muted);font-size:15px;margin-bottom:44px;max-width:640px}
+.tagline b{color:var(--ink)}
+.section{margin-bottom:14px}
+.section-label{
+  font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--faint);
+  text-transform:uppercase;margin:44px 0 18px;display:flex;align-items:center;gap:12px;
+}
+.section-label::after{content:"";height:1px;background:var(--line);flex:1}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:30px 30px 26px;margin-bottom:30px;
+  box-shadow:0 1px 2px rgba(23,30,46,.04),0 8px 28px -14px rgba(23,30,46,.08);
+}
+.card h3{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--accent);line-height:1.35}
+.card h3 .en{color:var(--faint);font-weight:600;font-size:13.5px;margin-left:8px;letter-spacing:0}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1f0ec;color:var(--muted)}
+.chip.c1{background:var(--chip-recog);color:var(--chip-recog-t)}
+.chip.c2{background:var(--chip-cog);color:var(--chip-cog-t)}
+.chip.c3{background:var(--chip-dec);color:var(--chip-dec-t)}
+.chip.c4{background:var(--chip-ctrl);color:var(--chip-ctrl-t)}
+.card p.desc{font-size:14.5px;color:#333b4d;max-width:700px}
+.card p.desc b{color:var(--ink)}
+.metrics{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 4px}
+.metric .v{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:19px;font-weight:600;color:var(--accent-deep)}
+.metric .l{font-size:12px;color:var(--faint);margin-top:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.grid .full{grid-column:1/-1}
+figure{margin:0}
+figure img{
+  width:100%;display:block;border-radius:10px;border:1px solid var(--line);
+  background:#fff;transition:transform .18s ease, box-shadow .18s ease;cursor:zoom-in;
+}
+figure img:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(23,30,46,.25)}
+figcaption{font-size:12.5px;color:var(--faint);margin-top:7px;padding-left:2px}
+/* minor list */
+.minor{background:transparent;border:1px solid var(--line);border-radius:16px;padding:8px 30px;margin-bottom:30px}
+.minor .row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap}
+.minor .row:last-child{border-bottom:none}
+.minor .t{font-weight:700;font-size:15px;color:var(--ink);min-width:220px}
+.minor .d{font-size:13.5px;color:var(--muted);flex:1;min-width:260px}
+footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(15,18,28,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:34px}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+#lb.on{display:flex}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:20px;padding:40px 20px}
+  .sidebar{position:static}
+  .avatar{width:150px;height:150px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <h1>Taehwan Yun</h1>
+    <div class="sub">Autonomous Driving · Vision AI</div>
+
+    <div class="avatar">PHOTO</div>
+
+    <div class="bio">약력 (준비 중)</div>
+
+    <div class="kw">FOCUS</div>
+    <div class="kw-line">
+      <span class="k1">인식</span><span class="k2">인지</span><span class="k3">판단</span><span class="k4">제어</span>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/rachy103" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        View My GitHub Profile</a>
+      <a href="#" title="추가 예정">
+        <svg viewBox="0 0 16 16"><path d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18A1.17 1.17 0 0 1 0 14.85V1.15zM4.94 13.39V6.16H2.54v7.23h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.24-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .69.52 1.24 1.33 1.24h.01zm4.98 8.21V9.36c0-.22.02-.43.08-.59.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.16h-2.4c.03.68 0 7.23 0 7.23h2.39z"/></svg>
+        View My LinkedIn Profile</a>
+    </div>
+
+    <div class="hosted">Hosted on GitHub Pages</div>
+  </aside>
+
+  <!-- ================= CONTENT ================= -->
+  <main class="content">
+    <h2 class="page">Portfolio</h2>
+    <p class="tagline">
+      자율주행 파이프라인을 <b>인식(Perception) → 인지(Cognition) → 판단(Decision) → 제어(Control)</b> 관점에서
+      끝까지 연결해 본 프로젝트들입니다. 카메라 기반 객체 인식과 모델의 판단 근거 검증에 중점을 두었습니다.
+    </p>
+
+    <!-- ========== SECTION 1 ========== -->
+    <div class="section">
+      <div class="section-label">Autonomous Driving Stack</div>
+
+      <!-- CTRL_ZERO -->
+      <div class="card">
+        <h3>CTRL_ZERO — 카메라·LiDAR 융합 자율주행 플랫폼<span class="en">Full-stack lane perception &amp; control</span></h3>
+        <div class="chiprow">
+          <span class="chip c1">인식 · YOLOv8-seg</span><span class="chip c2">인지 · 차선 기하 추정</span>
+          <span class="chip c3">판단 · 센서 융합 FSM</span><span class="chip c4">제어 · Stanley</span>
+          <span class="chip">RPLidar</span><span class="chip">OpenCV</span><span class="chip">pytest</span>
+        </div>
+        <p class="desc">
+          카메라 한 대와 LiDAR로 <b>인식→인지→판단→제어 전 구간을 직접 구현</b>한 소형 자율주행 플랫폼.
+          YOLOv8 세그멘테이션(차선 2종·차량·장애물·신호등 5클래스)으로 주행 환경을 인식하고,
+          마스크 스켈레톤화와 2차 다항 피팅으로 차선 중심선·헤딩·곡률을 추정합니다.
+          LiDAR 전방 섹터 거리, 신호등 색 판별, 장애물 회피 상태기계를 하나의 안전 판단으로 융합한 뒤
+          Stanley 제어기로 조향·속도를 출력합니다. 제어·안전·기하 모듈 전체에 pytest 테스트를 갖췄습니다.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="v">5-class</div><div class="l">YOLO 세그멘테이션</div></div>
+          <div class="metric"><div class="v">0.92</div><div class="l">차량 검출 confidence</div></div>
+          <div class="metric"><div class="v">0.89</div><div class="l">신호등 검출 confidence</div></div>
+        </div>
+        <div class="grid">
+          <figure class="full"><img src="assets/ctrlzero_hero.jpg" alt="UFLDv2 lane tracing visualization">
+            <figcaption>UFLDv2(ResNet-18) 차선 트레이싱 — 좌/우/측면 차선 앵커와 주행영역 시각화 (single-frame CPU inference)</figcaption></figure>
+          <figure><img src="assets/ctrlzero_detect.jpg" alt="Lane detection with vehicle">
+            <figcaption>주행 중 실시간 인식 — ROI, 차선 피팅, 중심 경로, 차량 검출(conf 0.92)</figcaption></figure>
+          <figure><img src="assets/ctrlzero_tlight.jpg" alt="Traffic light detection on curve">
+            <figcaption>곡선 구간 적색 신호 인식(conf 0.89) — 정지 판단으로 연결되는 인지·판단 장면</figcaption></figure>
+          <figure class="full"><img src="assets/ctrlzero_mask.jpg" alt="Lane segmentation mask review">
+            <figcaption>차선 세그멘테이션 마스크 리뷰 — lane1 / lane2 클래스별 분리 (95.3% / 94.4%)</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- AI CHIP -->
+      <div class="card">
+        <h3>자율주행 AI 칩 설계 — FPGA DPU 엣지 추론<span class="en">Quantized YOLO on Ultra96-V2</span></h3>
+        <div class="chiprow">
+          <span class="chip c1">인식 · YOLO/YOLACT</span><span class="chip c2">인지 · BEV 변환</span>
+          <span class="chip c4">제어 · 조향각 산출</span>
+          <span class="chip">Xilinx DPU</span><span class="chip">양자화 배포</span>
+        </div>
+        <p class="desc">
+          Ultra96-V2 FPGA의 DPU에 <b>양자화된 YOLO 모델을 올려 실시간 차선 인식과 조향각 계산을 엣지에서 수행</b>한
+          자율주행 경진 프로젝트. 카메라 프레임을 Bird's-Eye-View로 사영 변환하고 ROI를 잘라
+          차선을 검출한 뒤, 최우측 차선 중심과 기준점 사이 기하로 조향각을 산출합니다.
+          YOLACT 기반 인스턴스 세그멘테이션도 동일 보드에서 검증했습니다.
+          아래는 실제 대회 트랙 촬영 이미지에 동일 파이프라인(BEV 워핑–차선 마스크–조향 기하)을 재현한 결과입니다.
+        </p>
+        <div class="grid">
+          <figure class="full"><img src="assets/chip_lane_pipeline.jpg" alt="BEV lane pipeline on track images">
+            <figcaption>대회 트랙 실측 이미지 위 인식 파이프라인 — 원본 → BEV 변환 → 차선 마스크 → 검출·조향각</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 2 ========== -->
+    <div class="section">
+      <div class="section-label">Perception &amp; Recognition</div>
+
+      <!-- GTSRB -->
+      <div class="card">
+        <h3>GTSRB 표지판 인식 — 데이터 중심 강건화<span class="en">43-class robust traffic-sign CNN</span></h3>
+        <div class="chiprow">
+          <span class="chip c1">인식 · 43-class CNN</span><span class="chip c2">인지 · Grad-CAM 근거 검증</span>
+          <span class="chip">Strong Aug</span><span class="chip">Mixup</span><span class="chip">Label Smoothing</span><span class="chip">OOD 평가</span>
+        </div>
+        <p class="desc">
+          자율주행 인식의 핵심인 표지판 분류를 <b>"악조건에서도 무너지지 않는가"</b>라는 질문으로 접근했습니다.
+          밝기 0.6–1.4×, 회전 ±20°의 강한 증강과 Mixup·Label Smoothing을 조합해
+          밝기×회전 5×5 강건성 그리드에서 평균 98.0%, 최악 조건에서도 96.6%를 유지하도록 학습했고,
+          Grad-CAM으로 모델이 실제로 표지판 심볼을 근거로 판단하는지 검증했습니다.
+          동일 프로토콜을 ResNet·MobileNet 등 5개 백본 전이학습에도 적용해 데이터 중심 기법의 일반성을 확인했습니다.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="v">98.0%</div><div class="l">강건성 그리드 평균</div></div>
+          <div class="metric"><div class="v">96.6%</div><div class="l">최악 조건(±20°, 1.3×)</div></div>
+          <div class="metric"><div class="v">43</div><div class="l">클래스</div></div>
+        </div>
+        <div class="grid">
+          <figure class="full"><img src="assets/gtsrb_aug_grid.png" alt="Strong augmentation samples">
+            <figcaption>실제 학습에 사용한 강한 증강 정책 — 원본 대비 밝기·회전 변형 샘플</figcaption></figure>
+          <figure class="full"><img src="assets/gtsrb_gradcam.png" alt="Grad-CAM heatmaps">
+            <figcaption>Grad-CAM — 판단 직전 CNN이 주목한 영역. 6종 표지판 모두 심볼 영역에 활성 집중</figcaption></figure>
+          <figure><img src="assets/gtsrb_heatmap.png" alt="Robustness heatmap">
+            <figcaption>밝기×회전 강건성 히트맵 (50ep, H_mean 97.9%)</figcaption></figure>
+          <figure><img src="assets/gtsrb_pred_panel.png" alt="Top-5 prediction confidence">
+            <figcaption>홀드아웃 표지판 추론 — Top-5 softmax confidence</figcaption></figure>
+          <figure><img src="assets/gtsrb_ood_baseline.png" alt="OOD baseline">
+            <figcaption>OOD 강건성 — Baseline (Mild Aug)</figcaption></figure>
+          <figure><img src="assets/gtsrb_ood_robust.png" alt="OOD robust">
+            <figcaption>OOD 강건성 — Robust (Aug + LS), 저하 폭 감소</figcaption></figure>
+        </div>
+      </div>
+
+      <!-- WELDING -->
+      <div class="card">
+        <h3>스팟용접 비전 이상탐지 — 재구성 기반 OOD 감지<span class="en">Convolutional autoencoder anomaly detection</span></h3>
+        <div class="chiprow">
+          <span class="chip c1">인식 · 비전 이상탐지</span><span class="chip c3">판단 · 임계값 설계</span>
+          <span class="chip">CAE</span><span class="chip">SSIM</span><span class="chip">ROC/PR</span>
+        </div>
+        <p class="desc">
+          정상 데이터만으로 학습한 컨볼루션 오토인코더의 재구성 오차로 불량을 걸러내는 비전 검사 파이프라인.
+          초기 MSE 점수에서는 정상·불량 분포가 겹쳤지만, <b>점수 함수를 SSIM + 중심 크롭으로 재설계해
+          ROC-AUC를 0.985에서 1.000으로</b> 끌어올리고 분포 사이에 명확한 임계값 밴드를 확보했습니다.
+          자율주행 인식에서 요구되는 "학습 분포 밖 입력을 스스로 알아채는" OOD 감지 문제와 같은 구조입니다.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="v">1.000</div><div class="l">ROC-AUC (SSIM 개선 후)</div></div>
+          <div class="metric"><div class="v">0.985</div><div class="l">개선 전 (MSE)</div></div>
+        </div>
+        <div class="grid">
+          <figure><img src="assets/weld_roc.png" alt="ROC curve AUC 1.0">
+            <figcaption>최종 ROC 곡선 — AUC 1.000, 완전 분리</figcaption></figure>
+          <figure><img src="assets/weld_hist.png" alt="Score histogram">
+            <figcaption>정상 vs 불량 점수 분포 — 임계값 밴드 확보</figcaption></figure>
+          <figure class="full"><img src="assets/weld_threshold.png" alt="Threshold selection analysis">
+            <figcaption>임계값 설계 분석 — 4가지 규칙 비교, F1·정밀도·재현율 곡선</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 3 ========== -->
+    <div class="section">
+      <div class="section-label">Planning &amp; Control</div>
+
+      <div class="card">
+        <h3>레이싱 라인 최적화 &amp; 경로추종 제어<span class="en">Trajectory optimization + Kanayama tracking</span></h3>
+        <div class="chiprow">
+          <span class="chip c3">판단 · 궤적 최적화</span><span class="chip c4">제어 · Kanayama</span>
+          <span class="chip">곡률 제약</span><span class="chip">코리도 제약</span>
+        </div>
+        <p class="desc">
+          자율주행의 판단·제어 계층을 다룬 프로젝트. 트랙 경계(코리도) 제약 안에서
+          <b>곡률을 제한한 주행 궤적을 최적화</b>하고(Eps=0.15, MaxK=13.04),
+          최적 궤적을 Kanayama 자세오차 기반 추종 제어기로 폐루프 주행시키며
+          횡방향 오차·조향·속도 텔레메트리로 파라미터 스윕을 검증했습니다.
+          차선 인식이 만들어낸 주행 가능 영역을 실제 조향 명령으로 바꾸는 마지막 단계에 해당합니다.
+        </p>
+        <div class="grid">
+          <figure><img src="assets/msc_racing_line.png" alt="Racing line optimization">
+            <figcaption>서킷 전체 racing line 최적화 — 경계·중심선·최적 경로</figcaption></figure>
+          <figure><img src="assets/msc_corridor.png" alt="Corridor constrained optimization">
+            <figcaption>코리도 제약 최적화 — 에이펙스를 활용하는 최적 궤적</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 4 ========== -->
+    <div class="section">
+      <div class="section-label">Also Worked On</div>
+      <div class="minor">
+        <div class="row">
+          <div class="t">Human2Robot — RGB-D 3D 인지</div>
+          <div class="d">SAM 세그멘테이션 + FoundationPose 6-DoF 객체 포즈 추적을 30fps RGB-D 스트림에서 운용. score·pose-jump 기반 재등록으로 장기 추적 안정화 — 자율주행 3D 인지와 동일한 객체 포즈·추적 문제.</div>
+        </div>
+        <div class="row">
+          <div class="t">QuantumMimic — 생성적 계획</div>
+          <div class="d">시간 조건 EBM 위에서 확산 샘플링과 해밀토니안 허수시간 전개를 비교, 장애물 환경 다중 모드 커버리지(8개 중 6–8개 vs 2–3개) 개선 — 판단 계층의 모드 붕괴 문제 탐구.</div>
+        </div>
+        <div class="row">
+          <div class="t">RAGTAL — 모델 기반 힘 추정</div>
+          <div class="d">토크센서 없는 산업용 로봇에 URDF·IK 모델 기반 관절 힘 추정과 중력 보상으로 힘 피드백 채널을 복원한 텔레오퍼레이션 시스템.</div>
+        </div>
+        <div class="row">
+          <div class="t">Simulink 3-DOF 매니퓰레이터 제어</div>
+          <div class="d">역기구학 + 관절공간 PID로 임의 위치 물체에 5mm 이내 도달(1.2s) — 과도응답 특성을 두 가지 게인 튜닝으로 정량 비교.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2026 rachy103 · 모든 이미지는 각 프로젝트에서 직접 실험·생성한 결과물입니다.</footer>
+  </main>
+</div>
+
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" alt=""></div>
+<script>
+document.querySelectorAll('figure img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    document.getElementById('lbimg').src=img.src;
+    document.getElementById('lb').classList.add('on');
+  });
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+</script>
+</body>
+</html>
