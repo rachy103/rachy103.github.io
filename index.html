@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.0.8/index.min.css">
 <style>
 :root{
-  --bg:#f6f5f1;
+  --bg:#ffffff;
   --card:#ffffff;
   --ink:#171e2e;
   --muted:#5c6474;
   --faint:#9aa1af;
-  --line:#e5e2da;
+  --line:#e7e7ea;
   --accent:#1d4ed8;
   --accent-deep:#16337e;
   --chip-recog:#eef2ff;  --chip-recog-t:#3730a3;
@@ -41,11 +41,10 @@ a:hover{text-decoration:underline}
 .sidebar .sub{margin-top:6px;font-size:13.5px;color:var(--muted);font-weight:500}
 .avatar{
   width:190px;height:190px;border-radius:50%;margin:30px 0 26px;
-  background:linear-gradient(145deg,#eceae4,#f8f7f3);
-  border:1.5px dashed #cfcbc0;
-  display:flex;align-items:center;justify-content:center;
-  color:var(--faint);font-size:12.5px;letter-spacing:.06em;
+  overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 6px 24px -10px rgba(23,30,46,.25);
 }
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .bio{
   border:1.5px dashed #d8d4ca;border-radius:12px;padding:18px 16px;
   color:var(--faint);font-size:13.5px;min-height:96px;
@@ -79,6 +78,9 @@ a:hover{text-decoration:underline}
 }
 .card h3{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--accent);line-height:1.35}
 .card h3 .en{color:var(--faint);font-weight:600;font-size:13.5px;margin-left:8px;letter-spacing:0}
+.proj-links{display:flex;gap:14px;margin-top:8px;font-size:13.5px;font-weight:700}
+.proj-links a{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fafafa}
+.proj-links a:hover{text-decoration:none;border-color:var(--accent);background:#f0f4ff}
 .chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
 .chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1f0ec;color:var(--muted)}
 .chip.c1{background:var(--chip-recog);color:var(--chip-recog-t)}
@@ -126,7 +128,7 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-si
     <h1>Taehwan Yun</h1>
     <div class="sub">Autonomous Driving · Vision AI</div>
 
-    <div class="avatar">PHOTO</div>
+    <div class="avatar"><img src="assets/profile.jpg" alt="Taehwan Yun"></div>
 
     <div class="bio">약력 (준비 중)</div>
 
@@ -276,6 +278,49 @@ footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-si
             <figcaption>정상 vs 불량 점수 분포 — 임계값 밴드 확보</figcaption></figure>
           <figure class="full"><img src="assets/weld_threshold.png" alt="Threshold selection analysis">
             <figcaption>임계값 설계 분석 — 4가지 규칙 비교, F1·정밀도·재현율 곡선</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== RESEARCH ========== -->
+    <div class="section">
+      <div class="section-label">Research</div>
+
+      <!-- GRANULAR SIM2SIM -->
+      <div class="card">
+        <h3>Granular Sim2Sim — 관측 기반 물성 추정과 굴착 행동 선택<span class="en">Online material belief for finite-budget excavation</span></h3>
+        <div class="proj-links">
+          <a href="https://rachy103.github.io/Granular_Sim2Sim/" target="_blank" rel="noopener">Project Page ↗</a>
+          <a href="https://github.com/rachy103/Granular_Sim2Sim" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="chiprow">
+          <span class="chip c1">인식 · Raw RGB 프로브</span><span class="chip c2">인지 · 물성 posterior</span>
+          <span class="chip c3">판단 · 행동 선택</span><span class="chip c4">제어 · MPM 롤아웃</span>
+          <span class="chip">Warp MPM</span><span class="chip">MuJoCo</span><span class="chip">Sim2Sim</span>
+        </div>
+        <p class="desc">
+          "로봇이 입상 재료(모래)를 잠깐 찔러본 관측만으로 더 나은 굴착 행동을 고를 수 있는가"를 다룬 연구.
+          Raw RGB 프로브 영상에서 <b>재료 물성에 대한 posterior belief를 온라인으로 추정</b>하고,
+          이를 조건으로 유한 행동 집합에서 굴착 행동을 선택해 MPM 시뮬레이션으로 검증했습니다.
+          동일한 지반·목표·행동 예산에서 belief만 바꾸는 통제 실험으로,
+          추정 posterior가 no/wrong posterior 대비 목표 손실을 개선하고(2.198→2.010)
+          GT 물성 행동과 12/24 일치함을 보였습니다 — 자율주행과 동일한
+          관측(인식)→상태 추정(인지)→행동 선택(판단)→실행(제어) 구조를 비정형 지형 조작으로 확장한 작업입니다.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="v">2.198→2.010</div><div class="l">목표 손실 (no→estimated posterior)</div></div>
+          <div class="metric"><div class="v">12/24</div><div class="l">GT 행동 일치 (no/wrong: 0/24)</div></div>
+          <div class="metric"><div class="v">420 N</div><div class="l">힘 위반 (wrong: 2852 N)</div></div>
+        </div>
+        <div class="grid">
+          <figure class="full"><img src="assets/granular_teaser.jpg" alt="Raw RGB material belief teaser">
+            <figcaption>Raw RGB 관측 → 물성 posterior → 굴착 행동 선택 — 통제된 Sim2Sim 비교 결과</figcaption></figure>
+          <figure class="full"><img src="assets/granular_rollout.jpg" alt="Qualitative rollout evidence">
+            <figcaption>동일 지반·목표에서 belief별 롤아웃 — posterior 가중치, 높이맵, 힘 트레이스 비교</figcaption></figure>
+          <figure><img src="assets/granular_blender.jpg" alt="Cinematic interaction render">
+            <figcaption>트레이 스케일 굴착 상호작용 3D 렌더</figcaption></figure>
+          <figure><img src="assets/granular_pipeline.png" alt="Posterior control pipeline">
+            <figcaption>파이프라인 — RGB 프로브 → belief → 행동 선택 → MPM 롤아웃</figcaption></figure>
         </div>
       </div>
     </div>
